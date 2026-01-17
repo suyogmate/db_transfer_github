@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Dashboard', ~{::section})}">
+
+<section>
+
+    <h2 style="margin-bottom:20px;">Dashboard</h2>
+
+    <!-- ===== KPI CARDS ===== -->
+    <div class="cards dashboard-cards">
+
+        <div class="card card-info">
+            <div class="card-title">Total Jobs</div>
+            <div class="card-value" th:text="${totalJobs}">0</div>
+        </div>
+
+        <div class="card card-danger">
+            <div class="card-title">Failed Jobs</div>
+            <div class="card-value" th:text="${failedJobs}">0</div>
+        </div>
+
+        <div class="card card-success">
+            <div class="card-title">Total Rows</div>
+            <div class="card-value" th:text="${totalRows}">0</div>
+        </div>
+
+        <div class="card card-warning">
+            <div class="card-title">Running Jobs</div>
+            <div class="card-value"
+                 th:text="${runningJobs != null ? runningJobs : 0}">
+                0
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== CHART + SUMMARY ===== -->
+    <div class="dashboard-bottom">
+
+        <div class="card chart-card">
+            <h4>Job Status Overview</h4>
+            <canvas id="chart"></canvas>
+        </div>
+
+        <div class="card summary-card">
+            <h4>Summary</h4>
+            <ul>
+                <li>
+                    <strong th:text="${totalJobs - failedJobs}">0</strong>
+                    Successful Jobs
+                </li>
+                <li>
+                    <strong th:text="${failedJobs}">0</strong>
+                    Failed Jobs
+                </li>
+                <li>
+                    <strong th:text="${totalRows}">0</strong>
+                    Rows Migrated
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Chart JS -->
+    <script src="/js/charts.js"></script>
+
+</section>
+</html>

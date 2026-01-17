@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Migration', ~{::section})}">
+<section>
+
+<h2>Database Migration</h2>
+
+<form id="migrationForm" onsubmit="return false;">
+
+    <!-- ========================= -->
+    <!-- SOURCE DATABASE -->
+    <!-- ========================= -->
+    <label for="sourceDb">Source Database</label>
+    <select id="sourceDb"
+            name="sourceConnectionId"
+            onchange="loadTables()"
+            required>
+        <option value="">-- Select Source --</option>
+        <option th:each="c : ${connections}"
+                th:value="${c.id}"
+                th:text="${c.name}">
+        </option>
+    </select>
+
+    <!-- ========================= -->
+    <!-- TARGET DATABASE -->
+    <!-- ========================= -->
+    <label for="targetDb">Target Database</label>
+    <select id="targetDb"
+            name="targetConnectionId"
+            required>
+        <option value="">-- Select Target --</option>
+        <option th:each="c : ${connections}"
+                th:value="${c.id}"
+                th:text="${c.name}">
+        </option>
+    </select>
+
+    <!-- ========================= -->
+    <!-- SCHEMA -->
+    <!-- ========================= -->
+    <label for="schema">Schema</label>
+    <input id="schema"
+           name="schemaName"
+           placeholder="public / ckyc_dotnet"
+           onkeyup="loadTables()">
+
+    <!-- ========================= -->
+    <!-- TABLE SELECTION -->
+    <!-- ========================= -->
+    <label for="tables">Select Tables</label>
+    <select id="tables"
+            name="tableNames"
+            multiple
+            size="10"
+            required>
+        <!-- Loaded dynamically -->
+    </select>
+
+    <br><br>
+
+    <button type="button" onclick="startMigration()">Start Migration</button>
+
+</form>
+
+<hr>
+
+<!-- ========================= -->
+<!-- PROGRESS BAR -->
+<!-- ========================= -->
+<h3>Progress</h3>
+<div style="background:#e5e7eb;height:22px;border-radius:6px;overflow:hidden;">
+    <div id="progress"
+         style="height:22px;width:0%;
+                background:#2563eb;
+                color:white;
+                text-align:center;">
+    </div>
+</div>
+<div id="progressText">0%</div>
+
+<hr>
+
+<!-- ========================= -->
+<!-- LIVE CONSOLE -->
+<!-- ========================= -->
+<h3>Live Console</h3>
+<pre id="liveConsole"
+     style="background:#000;
+            color:#0f0;
+            padding:10px;
+            height:200px;
+            overflow:auto;
+            font-family:monospace;">
+</pre>
+
+<!-- ========================= -->
+<!-- JS FILES -->
+<!-- ========================= -->
+<script src="/webjars/sockjs-client/sockjs.min.js"></script>
+<script src="/webjars/stomp-websocket/stomp.min.js"></script>
+
+<script src="/js/table.js"></script>
+<script src="/js/live-logs.js"></script>
+<script src="/js/progress.js"></script>
+<script src="/js/start-migration.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", connectLiveLogs);
+</script>
+</section>
+</html>

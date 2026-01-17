@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, content)">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">DB Transfer Tool</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/table.css">
+    <link rel="stylesheet" href="/css/console.css">
+
+    <!-- JS libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+
+<body>
+<div class="wrapper">
+
+    <aside class="sidebar">
+        <h3>DB Transfer</h3>
+        <a href="/">Dashboard</a>
+        <a href="/connections">Connections</a>
+        <a href="/migration">Migration</a>
+        <a href="/logs">Logs</a>
+    </aside>
+
+    <main class="content">
+        <div th:replace="${content}"></div>
+    </main>
+
+</div>
+</body>
+</html>

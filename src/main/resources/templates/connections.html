@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Connections', ~{::section})}">
+<section>
+
+<h2>Database Connections</h2>
+
+<!-- ADD / EDIT FORM -->
+<form action="/connections/save" method="post">
+
+    <!-- IMPORTANT: hidden ID for edit -->
+    <input type="hidden" name="id" th:value="${connection.id}">
+
+    <input name="name" placeholder="Alias Name"
+           th:value="${connection.name}" required>
+
+    <input name="dbType" placeholder="POSTGRES / ORACLE"
+           th:value="${connection.dbType}" required>
+
+    <input name="host" placeholder="Host"
+           th:value="${connection.host}" required>
+
+    <input name="port" placeholder="Port"
+           th:value="${connection.port}" required>
+
+    <input name="databaseName" placeholder="Database / Service"
+           th:value="${connection.databaseName}" required>
+
+    <input name="username" placeholder="Username"
+           th:value="${connection.username}" required>
+
+    <input name="password" type="password"
+           placeholder="Password"
+           th:value="${connection.password}" required>
+
+    <button type="submit"
+            th:text="${connection.id != null ? 'Update Connection' : 'Add Connection'}">
+    </button>
+</form>
+
+<hr>
+
+<!-- CONNECTION LIST -->
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Host</th>
+        <th>Database</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${connections}">
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.dbType}"></td>
+        <td th:text="${c.host}"></td>
+        <td th:text="${c.databaseName}"></td>
+        <td>
+            <a th:href="@{/connections/edit/{id}(id=${c.id})}">Edit</a>
+            |
+            <a th:href="@{/connections/delete/{id}(id=${c.id})}"
+               onclick="return confirm('Delete this connection?')">
+               Delete
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</section>
+</html>

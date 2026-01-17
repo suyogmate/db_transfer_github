@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Migration Logs', ~{::section})}">
+<section>
+
+<h2>Migration Logs</h2>
+
+<!-- EXPORT BUTTONS -->
+<div style="margin-bottom: 15px;">
+    <a href="/logs/export/csv">
+        <button type="button">Export CSV</button>
+    </a>
+
+    <a href="/logs/export/excel">
+        <button type="button">Export Excel</button>
+    </a>
+</div>
+
+<!-- LOG TABLE -->
+<table>
+    <thead>
+    <tr>
+        <th>Job ID</th>
+        <th>Table</th>
+        <th>Rows</th>
+        <th>Status</th>
+        <th>Message</th>
+        <th>Time</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="log : ${logs}">
+        <td th:text="${log.jobId}"></td>
+        <td th:text="${log.tableName}"></td>
+        <td th:text="${log.rowsMigrated}"></td>
+
+        <td>
+            <span th:text="${log.status}"
+                  th:style="${log.status == 'FAILED' ? 'color:red' : 'color:green'}">
+            </span>
+        </td>
+
+        <td th:text="${log.errorMessage}"></td>
+        <td th:text="${log.logTime}"></td>
+
+        <td>
+            <!-- RESUME FAILED JOB -->
+            <a th:if="${log.status == 'FAILED'}"
+               th:href="@{/migration/resume/{jobId}(jobId=${log.jobId})}">
+                Resume
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</section>
+</html>
