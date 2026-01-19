@@ -43,3 +43,26 @@
     padding: 10px 0;
     font-size: 15px;
 }
+
+/* ===== Dashboard Charts ===== */
+
+.chart-container {
+    width: 380px;
+    height: 380px;
+    margin: 20px auto;
+    position: relative;
+}
+
+.chart-container-lg {
+    width: 100%;
+    height: 360px;
+    margin: 20px auto;
+    position: relative;
+}
+
+/* Canvas must fill container */
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+

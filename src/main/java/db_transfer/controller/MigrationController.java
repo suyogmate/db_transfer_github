@@ -3,6 +3,7 @@ package db_transfer.controller;
 import java.io.PrintWriter;
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -78,5 +79,15 @@ public class MigrationController {
         return "redirect:/logs";
     }
 
+    @GetMapping("/logs/{jobId}")
+    public List<MigrationLog> logs(@PathVariable String jobId) {
+        return migrationService.getLogsByJob(jobId);
+    }
+    
+    @PostMapping("/jobs/{id}/cancel")
+    public ResponseEntity<Void> cancel(@PathVariable Long id) {
+        migrationService.cancelMigration(id);
+        return ResponseEntity.ok().build();
+    }
 
 }

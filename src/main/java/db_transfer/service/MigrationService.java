@@ -18,6 +18,7 @@ import javax.sql.DataSource;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import db_transfer.model.DbConnection;
 import db_transfer.model.MigrationLog;
@@ -27,6 +28,7 @@ import db_transfer.repository.MigrationLogRepository;
 import db_transfer.util.DataSourceFactory;
 
 @Service
+@Transactional
 public class MigrationService {
 
     private final MigrationLogRepository logRepository;
@@ -392,6 +394,13 @@ public class MigrationService {
         } catch (Exception e) {
             return false;
         }
+    }
+    public List<MigrationLog> getLogsByJob(String jobId) {
+        return logRepository.findByJobIdOrderByLogTimeDesc(jobId);
+    }
+    public void cancelMigration(Long jobId) {
+        // future: interrupt job thread / update status
+        System.out.println("Cancel requested for job " + jobId);
     }
 
     // =====================================================

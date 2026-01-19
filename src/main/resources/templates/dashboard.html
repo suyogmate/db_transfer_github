@@ -37,10 +37,19 @@
     <!-- ===== CHART + SUMMARY ===== -->
     <div class="dashboard-bottom">
 
-        <div class="card chart-card">
-            <h4>Job Status Overview</h4>
-            <canvas id="chart"></canvas>
+       <div class="row">
+    <div class="col-md-6">
+        <div class="chart-container">
+            <canvas id="jobStatusChart"></canvas>
         </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="chart-container-lg">
+            <canvas id="tableRowsChart"></canvas>
+        </div>
+    </div>
+</div>
 
         <div class="card summary-card">
             <h4>Summary</h4>
