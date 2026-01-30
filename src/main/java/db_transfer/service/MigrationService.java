@@ -252,14 +252,19 @@ public class MigrationService {
 
         ResultSetMetaData srcMeta =
                 source.createStatement()
-                        .executeQuery("SELECT * FROM " +
-                                (schema != null ? schema + "." : "") + table + " WHERE 1=0")
-                        .getMetaData();
+                      .executeQuery(
+                          "SELECT * FROM " +
+                          (schema != null ? schema + "." : "") + table + " WHERE 1=0"
+                      )
+                      .getMetaData();
 
-        String targetTableName =
-                schemaExists
-                        ? schema.toUpperCase() + "." + table.toUpperCase()
-                        : table.toUpperCase();
+        String targetTableName;
+
+        if (!schemaExists || schema == null || "public".equalsIgnoreCase(schema)) {
+            targetTableName = table.toUpperCase();
+        } else {
+            targetTableName = schema.toUpperCase() + "." + table.toUpperCase();
+        }
 
         // ===== 4. BUILD DDL =====
         StringBuilder ddl = new StringBuilder();
